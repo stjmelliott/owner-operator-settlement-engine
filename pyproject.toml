@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "owner-operator-settlement-engine"
+version = "1.0.0"
+description = "Zero-dependency Node.js and Python weekly Owner-Operator 1099 Settlement Reconciliation & 49 CFR 376.12 Truth-in-Leasing Audit Engine."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [
+  { name = "Scott Elliott, Strong Tower Consulting, LLC" }
+]
+maintainers = [
+  { name = "Strong Tower Consulting, LLC" }
+]
+keywords = [
+  "trucking",
+  "owner-operator",
+  "settlements",
+  "freight",
+  "tms",
+  "49-cfr-376",
+  "truth-in-leasing",
+  "logistics",
+  "strong-tower-consulting"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://strongtoweronline.com/calculators/owner-operator-settlement-and-deduction-auditor"
+Documentation = "https://stjmelliott.github.io/owner-operator-settlement-engine/"
+Repository = "https://github.com/stjmelliott/owner-operator-settlement-engine"
+Issues = "https://github.com/stjmelliott/owner-operator-settlement-engine/issues"
+
+[project.scripts]
+owner-operator-settlement = "settlement_engine:main"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+py-modules = ["settlement_engine"]

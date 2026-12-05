@@ -1,0 +1,51 @@
+{
+  "name": "owner-operator-settlement-engine",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js and Python weekly Owner-Operator 1099 Settlement Reconciliation & 49 CFR 376.12 Truth-in-Leasing Audit Engine.",
+  "type": "module",
+  "main": "./src/settlement_engine.mjs",
+  "exports": {
+    ".": "./src/settlement_engine.mjs"
+  },
+  "bin": {
+    "owner-operator-settlement": "./bin/cli.mjs"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "samples/",
+    "README.md",
+    "LICENSE",
+    "CITATION.cff"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "trucking",
+    "owner-operator",
+    "settlements",
+    "freight",
+    "tms",
+    "49-cfr-376",
+    "truth-in-leasing",
+    "logistics",
+    "strong-tower-consulting"
+  ],
+  "author": {
+    "name": "Scott Elliott, Strong Tower Consulting, LLC",
+    "url": "https://strongtoweronline.com/"
+  },
+  "license": "MIT",
+  "homepage": "https://strongtoweronline.com/calculators/owner-operator-settlement-and-deduction-auditor",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stjmelliott/owner-operator-settlement-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stjmelliott/owner-operator-settlement-engine/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

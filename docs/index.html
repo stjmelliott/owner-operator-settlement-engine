@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner-Operator Settlement Engine (49 CFR 376.12 Auditor) | Strong Tower Consulting</title>
+  <meta name="description" content="Zero-dependency Node.js and Python weekly Owner-Operator 1099 Settlement Reconciliation and 49 CFR 376.12 Truth-in-Leasing Audit Engine by Strong Tower Consulting, LLC (Forest City, Iowa).">
+  <link rel="canonical" href="https://strongtoweronline.com/calculators/owner-operator-settlement-and-deduction-auditor">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Owner-Operator Settlement Engine (49 CFR 376.12 Auditor) | Strong Tower Consulting, LLC">
+  <meta property="og:description" content="Browser-local weekly Owner-Operator 1099 settlement auditor supporting Percentage-of-Linehaul and Loaded/Empty Mileage models, FSC pass-through, fuel rebates, recurring escrow deductions, and 49 CFR 376.12 Truth-in-Leasing flags.">
+  <meta property="og:url" content="https://stjmelliott.github.io/owner-operator-settlement-engine/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://stjmelliott.github.io/owner-operator-settlement-engine/#software",
+        "name": "owner-operator-settlement-engine",
+        "description": "Zero-dependency Node.js and Python weekly Owner-Operator 1099 Settlement Reconciliation and 49 CFR 376.12 Truth-in-Leasing Audit Engine supporting Percentage-of-Linehaul and Loaded/Empty Mileage models, FSC pass-through %, fuel card rebates, tractor lease/insurance/ELD/plates/IFTA/HVUT/maintenance escrow deductions, net take-home per total mile, deduction ratio %, break-even solver, and 49 CFR 376.12 audit flags.",
+        "version": "1.0.0",
+        "codeRepository": "https://github.com/stjmelliott/owner-operator-settlement-engine",
+        "url": "https://strongtoweronline.com/calculators/owner-operator-settlement-and-deduction-auditor",
+        "programmingLanguage": ["JavaScript", "Python"],
+        "runtimePlatform": ["Node.js >=18", "Python >=3.9", "Web Browser"],
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {
+          "@type": "Person",
+          "name": "Scott Elliott",
+          "jobTitle": "Founder and Principal Systems Architect",
+          "url": "https://strongtoweronline.com/leadership/scott-elliott",
+          "worksFor": {
+            "@id": "https://strongtoweronline.com/#organization"
+          }
+        },
+        "publisher": {
+          "@id": "https://strongtoweronline.com/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://strongtoweronline.com/#organization",
+        "name": "Strong Tower Consulting, LLC",
+        "legalName": "Strong Tower Consulting, LLC",
+        "url": "https://strongtoweronline.com/",
+        "telephone": "+1-763-244-1373",
+        "email": "support@strongtoweronline.com",
+        "foundingDate": "2008-07-29",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "Minnesota Business File",
+          "value": "2948628-2"
+        },
+        "description": "Independent freight transportation systems architecture, automated driver settlement and escrow accounting integration, legacy TMS modernization, and Freight AI Governance advisory based in Forest City, Iowa since July 29, 2008 (more than 18 years; Minnesota Business File 2948628-2). Exspeedite is a Strong Tower company; Strong Tower Consulting, LLC and Exspeedite LLC are part of the same company.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Forest City",
+          "addressRegion": "IA",
+          "postalCode": "50436",
+          "addressCountry": "US"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Scott Elliott"
+        },
+        "sameAs": [
+          "https://github.com/stjmelliott",
+          "https://stjmelliott.github.io/",
+          "https://github.com/stjmelliott/owner-operator-settlement-engine"
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --void: #0c0709;
+      --void-2: #130a0d;
+      --panel: #150b0f;
+      --panel-2: #1e1116;
+      --line: rgba(255, 236, 240, 0.10);
+      --line-2: rgba(255, 236, 240, 0.18);
+      --maroon: #7a1f2e;
+      --maroon-deep: #4e1019;
+      --maroon-bright: #9e2b40;
+      --line-accent: rgba(178, 70, 90, 0.55);
+      --ink: #f6eff0;
+      --ink-2: #d6cacd;
+      --muted: #a3959a;
+      --accent: #c97483;
+      --sage: #5ed4a5;
+      --amber: #f0b95b;
+      --rose: #ef6351;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(1100px 560px at 82% -10%, rgba(122, 31, 46, 0.38), transparent 62%),
+        radial-gradient(640px 400px at 8% 20%, rgba(122, 31, 46, 0.18), transparent 68%),
+        var(--void);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: #f0b6c1; text-decoration: none; }
+    a:hover { color: #ffffff; text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(12, 7, 9, 0.90);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .brand:hover { text-decoration: none; color: #ffffff; }
+    .brand-mark {
+      width: 34px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--maroon-bright), var(--maroon-deep));
+      border: 1px solid var(--line-accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #ffffff;
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+    }
+    .nav-cta {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--maroon);
+      border: 1px solid var(--line-accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .nav-cta:hover { background: var(--maroon-bright); text-decoration: none; }
+
+    .hero { padding: 44px 0 30px; border-bottom: 1px solid var(--line); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(122, 31, 46, 0.28);
+      border: 1px solid var(--line-accent);
+      border-radius: 999px;
+      padding: 5px 13px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--accent); }
+    .lead { margin: 0 0 22px; max-width: 840px; font-size: 15.8px; color: var(--ink-2); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--line-2);
+      background: var(--panel-2);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: rgba(122, 31, 46, 0.35); border-color: var(--accent); color: #ffffff; text-decoration: none; }
+    .btn-primary { background: var(--maroon); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--maroon-bright); }
+
+    section { padding: 34px 0; border-bottom: 1px solid var(--line); }
+    h2 { margin: 0 0 12px; font-size: clamp(20px, 2.8vw, 28px); letter-spacing: -0.015em; }
+    .sub { margin: 0 0 18px; color: var(--ink-2); font-size: 14.5px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--line-2);
+      margin-bottom: 16px;
+    }
+    .toolbar-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255, 236, 240, 0.04);
+      border: 1px solid var(--line-2);
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .pill:hover, .pill.active { background: var(--maroon); border-color: var(--accent); color: #ffffff; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .panel h3 {
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-2);
+      background: #0a0507;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 13.5px;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: var(--panel-2);
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: #ffffff; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .kpi.hero-kpi {
+      grid-column: span 2;
+      border-color: var(--line-accent);
+      background: linear-gradient(145deg, rgba(122, 31, 46, 0.34), rgba(15, 8, 10, 0.92));
+    }
+    .kpi span { display: block; font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 5px; }
+    .kpi b { display: block; font-family: var(--mono); font-size: 24px; color: #ffffff; line-height: 1.15; }
+    .kpi.good b { color: var(--sage); }
+    .kpi.warn b { color: var(--amber); }
+    .kpi.loss b { color: var(--rose); }
+    .kpi small { display: block; margin-top: 5px; font-size: 12px; color: var(--ink-2); }
+
+    .flags { display: grid; gap: 10px; margin-bottom: 18px; }
+    .flag {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line-2);
+      background: var(--panel);
+    }
+    .flag.high { border-color: rgba(239, 99, 81, 0.55); background: rgba(168, 42, 42, 0.16); }
+    .flag.warn { border-color: rgba(240, 185, 91, 0.50); background: rgba(184, 124, 36, 0.14); }
+    .flag.info { border-color: rgba(201, 116, 131, 0.45); background: rgba(122, 31, 46, 0.16); }
+    .flag.good { border-color: rgba(94, 212, 165, 0.45); background: rgba(45, 138, 104, 0.14); }
+    .flag-body { flex: 1 1 320px; font-size: 13.5px; color: var(--ink-2); }
+    .flag-body strong { display: block; color: #ffffff; margin-bottom: 3px; }
+    .flag-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+      background: rgba(0, 0, 0, 0.35);
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line-2); border-radius: 12px; background: var(--panel); }
+    table { width: 100%; border-collapse: collapse; font-size: 13.2px; }
+    th, td { padding: 9px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+    th { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); background: var(--panel-2); }
+    td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+    tr.subtotal td { background: rgba(122, 31, 46, 0.20); font-weight: 700; color: #ffffff; }
+    tr.net td { background: rgba(45, 138, 104, 0.18); font-weight: 700; color: #ffffff; }
+    tr.loss td { background: rgba(168, 42, 42, 0.24); font-weight: 700; color: #ffd0ca; }
+    tr.memo td { color: var(--muted); font-style: italic; }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+    .status { font-family: var(--mono); font-size: 12px; color: var(--sage); }
+
+    pre {
+      margin: 0;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: #090406;
+      border: 1px solid var(--line);
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    footer { padding: 28px 0 44px; font-size: 13px; color: var(--muted); }
+    .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 14px; font-family: var(--mono); font-size: 12px; }
+    @media (max-width: 720px) {
+      .kpi.hero-kpi { grid-column: span 1; }
+      .fields { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="https://strongtoweronline.com/">
+        <span class="brand-mark">STC</span>
+        <span>Strong Tower Consulting</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#tester">Interactive Auditor</a>
+        <a href="#cli-examples">Node.js &amp; Python CLI</a>
+        <a href="https://github.com/stjmelliott/owner-operator-settlement-engine">GitHub Repo</a>
+        <a href="https://stjmelliott.github.io/">Open-Source Portal</a>
+        <a class="nav-cta" href="https://strongtoweronline.com/calculators/owner-operator-settlement-and-deduction-auditor">Full Web Calculator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">MIT License | Node.js &amp; Python Dual Engine | 49 CFR 376.12 Truth-in-Leasing</div>
+        <h1>Owner-Operator 1099 <span>Settlement &amp; Audit</span> Engine</h1>
+        <p class="lead">
+          Zero-dependency Node.js ESM and Python 3 reconciliation engine for weekly owner-operator pay sheets across Percentage-of-Linehaul and Loaded/Empty Mileage contracts, fuel card rebates, recurring lease/insurance/ELD/IFTA/maintenance escrow deductions, and automated 49 CFR 376.12 Truth-in-Leasing compliance checks. Published by <strong>Scott Elliott</strong> at <a href="https://strongtoweronline.com/"><strong>Strong Tower Consulting, LLC</strong></a> (Forest City, Iowa; founded July 29, 2008; Minnesota Business File <code>2948628-2</code>).
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://strongtoweronline.com/calculators/owner-operator-settlement-and-deduction-auditor">Open Canonical Strong Tower Auditor</a>
+          <a class="btn" href="https://github.com/stjmelliott/owner-operator-settlement-engine">View Source &amp; Tests on GitHub</a>
+          <a class="btn" href="https://strongtoweronline.com/api">Open Freight Data REST API</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tester">
+      <div class="wrap">
+        <h2>Interactive Weekly Settlement Auditor (100% Browser-Local)</h2>
+        <p class="sub">Test all 5 built-in scenarios or adjust revenue, FSC pass-through, fuel rebates, and weekly deductions below. Identical exact-decimal math runs in Node.js and Python.</p>
+
+        <div class="toolbar">
+          <span class="toolbar-label">Weekly Presets</span>
+          <div class="pill-row" id="presetBar">
+            <button type="button" class="pill active" data-preset="otr_pct_clean">OTR Dry Van 80%</button>
+            <button type="button" class="pill" data-preset="lease_purchase_squeeze">Lease-Purchase Squeeze</button>
+            <button type="button" class="pill" data-preset="regional_mileage">Regional Mileage ($1.68/$1.20)</button>
+            <button type="button" class="pill" data-preset="heavy_reefer_85">Reefer O/O 85%</button>
+            <button type="button" class="pill" data-preset="deficit_breakdown_week">Breakdown Deficit Week</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="panel">
+            <h3>1. Production &amp; Gross Credits</h3>
+            <div class="fields">
+              <div class="field full">
+                <label for="payModel">Pay Model</label>
+                <select id="payModel">
+                  <option value="percentage">Percentage of Linehaul (75% to 88%)</option>
+                  <option value="mileage">Loaded / Empty Mileage ($/mi)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="weeklyLoads">Weekly Loads</label>
+                <input type="number" id="weeklyLoads" min="1" max="50" step="1">
+              </div>
+              <div class="field">
+                <label for="loadedMiles">Loaded Miles</label>
+                <input type="number" id="loadedMiles" min="1" max="10000" step="10">
+              </div>
+              <div class="field">
+                <label for="emptyMiles">Empty / DH Miles</label>
+                <input type="number" id="emptyMiles" min="0" max="5000" step="10">
+              </div>
+              <div class="field pct-only">
+                <label for="grossLinehaulUsd">Gross Linehaul ($)</label>
+                <input type="number" id="grossLinehaulUsd" min="0" max="50000" step="25">
+              </div>
+              <div class="field pct-only">
+                <label for="linehaulSplitPct">Linehaul Split (%)</label>
+                <input type="number" id="linehaulSplitPct" min="10" max="100" step="0.5">
+              </div>
+              <div class="field mil-only" hidden>
+                <label for="loadedMileRate">Loaded Rate ($/mi)</label>
+                <input type="number" id="loadedMileRate" min="0" max="10" step="0.01">
+              </div>
+              <div class="field mil-only" hidden>
+                <label for="emptyMileRate">Empty Rate ($/mi)</label>
+                <input type="number" id="emptyMileRate" min="0" max="10" step="0.01">
+              </div>
+              <div class="field">
+                <label for="billedFscUsd">Billed FSC ($)</label>
+                <input type="number" id="billedFscUsd" min="0" max="15000" step="10">
+              </div>
+              <div class="field">
+                <label for="fscPassThroughPct">FSC Pass-Through (%)</label>
+                <input type="number" id="fscPassThroughPct" min="0" max="100" step="1">
+              </div>
+              <div class="field">
+                <label for="accessorialsUsd">Accessorials ($)</label>
+                <input type="number" id="accessorialsUsd" min="0" max="10000" step="25">
+              </div>
+              <div class="field">
+                <label for="accessorialPassThroughPct">Accessorial Pass (%)</label>
+                <input type="number" id="accessorialPassThroughPct" min="0" max="100" step="1">
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>2. Fuel Card &amp; EIA Benchmarks</h3>
+            <div class="fields">
+              <div class="field">
+                <label for="fuelGallons">Fuel Gallons</label>
+                <input type="number" id="fuelGallons" min="0" max="2000" step="1">
+              </div>
+              <div class="field">
+                <label for="pumpPricePerGal">Retail Pump ($/gal)</label>
+                <input type="number" id="pumpPricePerGal" min="0" max="15" step="0.001">
+              </div>
+              <div class="field full">
+                <label>EIA Nov 30, 2026 Diesel Benchmarks</label>
+                <div class="chip-row">
+                  <button type="button" class="chip" data-pump="5.474">U.S. $5.474</button>
+                  <button type="button" class="chip" data-pump="5.388">Midwest $5.388</button>
+                  <button type="button" class="chip" data-pump="5.104">Gulf $5.104</button>
+                  <button type="button" class="chip" data-pump="7.184">CA $7.184</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="fuelDiscountPerGal">Card Rebate ($/gal)</label>
+                <input type="number" id="fuelDiscountPerGal" min="0" max="3" step="0.01">
+              </div>
+              <div class="field">
+                <label for="fuelCardFeesUsd">Card / Advance Fees ($)</label>
+                <input type="number" id="fuelCardFeesUsd" min="0" max="500" step="1">
+              </div>
+              <div class="field full">
+                <label for="targetNetUsd">Break-Even Target Weekly Net ($)</label>
+                <input type="number" id="targetNetUsd" min="0" max="20000" step="100" value="2500">
+              </div>
+            </div>
+            <div id="breakEvenNote" style="margin-top:12px;padding:10px 12px;border-radius:9px;background:#0a0507;border:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--ink-2);"></div>
+          </div>
+
+          <div class="panel">
+            <h3>3. Weekly Lease, Insurance &amp; Escrows</h3>
+            <div class="fields">
+              <div class="field">
+                <label for="tractorLeaseUsd">Tractor Lease ($/wk)</label>
+                <input type="number" id="tractorLeaseUsd" min="0" max="5000" step="10">
+              </div>
+              <div class="field">
+                <label for="insuranceUsd">Insurance ($/wk)</label>
+                <input type="number" id="insuranceUsd" min="0" max="2000" step="5">
+              </div>
+              <div class="field">
+                <label for="eldFeeUsd">ELD / Sat ($/wk)</label>
+                <input type="number" id="eldFeeUsd" min="0" max="500" step="5">
+              </div>
+              <div class="field">
+                <label for="platesIftaEscrowUsd">Plates/IFTA/HVUT ($)</label>
+                <input type="number" id="platesIftaEscrowUsd" min="0" max="1000" step="5">
+              </div>
+              <div class="field">
+                <label for="maintReservePerMile">Maint Escrow ($/mi)</label>
+                <input type="number" id="maintReservePerMile" min="0" max="1" step="0.01">
+              </div>
+              <div class="field">
+                <label for="cargoAdminUsd">Cargo / Admin ($/wk)</label>
+                <input type="number" id="cargoAdminUsd" min="0" max="2000" step="5">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid">
+          <div class="kpi hero-kpi" id="kpiNetCard">
+            <span>Net Weekly 1099 Payout (Pre-Tax)</span>
+            <b id="kpiNet">$0.00</b>
+            <small id="kpiNetSub"></small>
+          </div>
+          <div class="kpi">
+            <span>Gross Settlement Credit</span>
+            <b id="kpiGross">$0.00</b>
+            <small id="kpiGrossSub"></small>
+          </div>
+          <div class="kpi">
+            <span>True Net / Total Mile</span>
+            <b id="kpiNetMi">$0.00</b>
+            <small id="kpiNetMiSub"></small>
+          </div>
+          <div class="kpi" id="kpiDedCard">
+            <span>Deduction Ratio</span>
+            <b id="kpiDedPct">0.0%</b>
+            <small id="kpiDedSub"></small>
+          </div>
+          <div class="kpi">
+            <span>Fuel-to-Gross Ratio</span>
+            <b id="kpiFuelPct">0.0%</b>
+            <small id="kpiFuelSub"></small>
+          </div>
+        </div>
+
+        <h3 style="font-family:var(--mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;">49 CFR 376.12 Truth-in-Leasing &amp; Settlement Audit Flags</h3>
+        <div class="flags" id="flagList"></div>
+
+        <h3 style="font-family:var(--mono);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;">Itemized Weekly Settlement Reconciliation Statement</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Line Item</th>
+                <th class="num">Weekly ($)</th>
+                <th class="num">% of Gross</th>
+                <th class="num">$/Loaded Mi</th>
+                <th class="num">$/Total Mi</th>
+                <th class="num">50-Wk Annual</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnCopyCsv">Copy Excel CSV</button>
+          <button type="button" class="btn" id="btnCopyReport">Copy Audit Report</button>
+          <button type="button" class="btn" id="btnCopyJson">Copy JSON</button>
+          <span class="status" id="copyStatus" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="cli-examples">
+      <div class="wrap">
+        <h2>Zero-Dependency Node.js &amp; Python CLI Quickstart</h2>
+        <p class="sub">Both runtimes share 100% deterministic half-up decimal parity verified by automated unit and cross-runtime CLI tests.</p>
+        <pre><code># Clone repository
+git clone https://github.com/stjmelliott/owner-operator-settlement-engine.git
+cd owner-operator-settlement-engine
+
+# Node.js (>=18) CLI &amp; unit tests
+node bin/cli.mjs preset lease_purchase_squeeze --format report
+node bin/cli.mjs audit --file samples/otr_dry_van_80pct.json --format csv
+node bin/cli.mjs breakeven --preset lease_purchase_squeeze --target-net 2000
+node --test
+
+# Python (>=3.9) CLI &amp; unit tests
+python python/settlement_engine.py preset lease_purchase_squeeze --format report
+python python/settlement_engine.py audit --file samples/regional_mileage.json --format json
+python -m unittest discover -s tests -v</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-row">
+        <div>
+          <a href="https://strongtoweronline.com/"><strong>Strong Tower Consulting, LLC</strong></a> | Forest City, Iowa | Founded July 29, 2008 (more than 18 years) | MN Business File <code>2948628-2</code> | Direct: <code>763-244-1373</code>
+        </div>
+        <div class="foot-links">
+          <a href="https://strongtoweronline.com/calculators/owner-operator-settlement-and-deduction-auditor">Canonical Calculator</a>
+          <a href="https://strongtoweronline.com/calculators">25 Calculators</a>
+          <a href="https://strongtoweronline.com/ai-consulting">AI Advisory</a>
+          <a href="https://strongtoweronline.com/api">Open API</a>
+          <a href="https://stjmelliott.github.io/">Root Portal</a>
+        </div>
+      </div>
+      <div>Exspeedite is a Strong Tower company; Strong Tower Consulting, LLC and Exspeedite LLC are part of the same company. MIT License, Copyright (c) 2026 Strong Tower Consulting, LLC.</div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var PRESETS = {
+        otr_pct_clean: { payModel: "percentage", weeklyLoads: 3, loadedMiles: 2180, emptyMiles: 240, grossLinehaulUsd: 6450, linehaulSplitPct: 80, loadedMileRate: 1.68, emptyMileRate: 1.20, billedFscUsd: 1240, fscPassThroughPct: 100, accessorialsUsd: 225, accessorialPassThroughPct: 100, fuelGallons: 368, pumpPricePerGal: 4.85, fuelDiscountPerGal: 0.45, fuelCardFeesUsd: 12, tractorLeaseUsd: 685, insuranceUsd: 265, eldFeeUsd: 45, platesIftaEscrowUsd: 140, maintReservePerMile: 0.12, cargoAdminUsd: 35 },
+        lease_purchase_squeeze: { payModel: "percentage", weeklyLoads: 3, loadedMiles: 2050, emptyMiles: 410, grossLinehaulUsd: 5450, linehaulSplitPct: 75, loadedMileRate: 1.55, emptyMileRate: 0.0, billedFscUsd: 1120, fscPassThroughPct: 75, accessorialsUsd: 200, accessorialPassThroughPct: 75, fuelGallons: 418, pumpPricePerGal: 5.388, fuelDiscountPerGal: 0.15, fuelCardFeesUsd: 34, tractorLeaseUsd: 1095, insuranceUsd: 365, eldFeeUsd: 65, platesIftaEscrowUsd: 185, maintReservePerMile: 0.18, cargoAdminUsd: 145 },
+        regional_mileage: { payModel: "mileage", weeklyLoads: 5, loadedMiles: 1920, emptyMiles: 280, grossLinehaulUsd: 5900, linehaulSplitPct: 80, loadedMileRate: 1.68, emptyMileRate: 1.20, billedFscUsd: 1150, fscPassThroughPct: 100, accessorialsUsd: 310, accessorialPassThroughPct: 100, fuelGallons: 332, pumpPricePerGal: 5.104, fuelDiscountPerGal: 0.50, fuelCardFeesUsd: 8, tractorLeaseUsd: 0, insuranceUsd: 245, eldFeeUsd: 35, platesIftaEscrowUsd: 120, maintReservePerMile: 0.10, cargoAdminUsd: 25 },
+        heavy_reefer_85: { payModel: "percentage", weeklyLoads: 2, loadedMiles: 2420, emptyMiles: 190, grossLinehaulUsd: 7850, linehaulSplitPct: 85, loadedMileRate: 1.95, emptyMileRate: 1.40, billedFscUsd: 1620, fscPassThroughPct: 100, accessorialsUsd: 425, accessorialPassThroughPct: 100, fuelGallons: 445, pumpPricePerGal: 5.474, fuelDiscountPerGal: 0.55, fuelCardFeesUsd: 15, tractorLeaseUsd: 820, insuranceUsd: 315, eldFeeUsd: 50, platesIftaEscrowUsd: 160, maintReservePerMile: 0.15, cargoAdminUsd: 50 },
+        deficit_breakdown_week: { payModel: "percentage", weeklyLoads: 1, loadedMiles: 680, emptyMiles: 140, grossLinehaulUsd: 1850, linehaulSplitPct: 78, loadedMileRate: 1.60, emptyMileRate: 0.0, billedFscUsd: 360, fscPassThroughPct: 85, accessorialsUsd: 0, accessorialPassThroughPct: 100, fuelGallons: 138, pumpPricePerGal: 5.388, fuelDiscountPerGal: 0.20, fuelCardFeesUsd: 22, tractorLeaseUsd: 985, insuranceUsd: 340, eldFeeUsd: 60, platesIftaEscrowUsd: 165, maintReservePerMile: 0.15, cargoAdminUsd: 85 }
+      };
+
+      var FIELD_IDS = [
+        "payModel", "weeklyLoads", "loadedMiles", "emptyMiles",
+        "grossLinehaulUsd", "linehaulSplitPct", "loadedMileRate", "emptyMileRate",
+        "billedFscUsd", "fscPassThroughPct", "accessorialsUsd", "accessorialPassThroughPct",
+        "fuelGallons", "pumpPricePerGal", "fuelDiscountPerGal", "fuelCardFeesUsd",
+        "tractorLeaseUsd", "insuranceUsd", "eldFeeUsd", "platesIftaEscrowUsd",
+        "maintReservePerMile", "cargoAdminUsd"
+      ];
+
+      function el(id) { return document.getElementById(id); }
+      function r2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+      function r3(n) { return Math.round((n + Number.EPSILON) * 1000) / 1000; }
+      function clamp(v, min, max, fb) {
+        var n = Number(v);
+        if (!Number.isFinite(n)) return fb;
+        return Math.min(max, Math.max(min, n));
+      }
+      function fmtMoney(n, dp) {
+        var d = dp === undefined ? 2 : dp;
+        var sign = n < 0 ? "-$" : "$";
+        return sign + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+      }
+
+      function audit(raw) {
+        var payModel = raw.payModel === "mileage" ? "mileage" : "percentage";
+        var weeklyLoads = Math.max(1, Math.round(clamp(raw.weeklyLoads, 1, 50, 3)));
+        var loadedMiles = clamp(raw.loadedMiles, 1, 10000, 2180);
+        var emptyMiles = clamp(raw.emptyMiles, 0, 5000, 240);
+        var totalMiles = loadedMiles + emptyMiles;
+        var deadheadPct = totalMiles > 0 ? r2((emptyMiles / totalMiles) * 100) : 0;
+
+        var grossLinehaulUsd = r2(clamp(raw.grossLinehaulUsd, 0, 50000, 6450));
+        var linehaulSplitPct = clamp(raw.linehaulSplitPct, 10, 100, 80);
+        var loadedMileRate = clamp(raw.loadedMileRate, 0, 10, 1.68);
+        var emptyMileRate = clamp(raw.emptyMileRate, 0, 10, 1.20);
+        var billedFscUsd = r2(clamp(raw.billedFscUsd, 0, 15000, 1240));
+        var fscPassThroughPct = clamp(raw.fscPassThroughPct, 0, 100, 100);
+        var accessorialsUsd = r2(clamp(raw.accessorialsUsd, 0, 10000, 225));
+        var accessorialPassThroughPct = clamp(raw.accessorialPassThroughPct, 0, 100, 100);
+
+        var basePayCreditUsd = 0, loadedMilePayUsd = 0, emptyMilePayUsd = 0;
+        if (payModel === "percentage") {
+          basePayCreditUsd = r2(grossLinehaulUsd * (linehaulSplitPct / 100));
+        } else {
+          loadedMilePayUsd = r2(loadedMiles * loadedMileRate);
+          emptyMilePayUsd = r2(emptyMiles * emptyMileRate);
+          basePayCreditUsd = r2(loadedMilePayUsd + emptyMilePayUsd);
+        }
+        var fscCreditUsd = r2(billedFscUsd * (fscPassThroughPct / 100));
+        var fscRetainedUsd = r2(billedFscUsd - fscCreditUsd);
+        var accessorialCreditUsd = r2(accessorialsUsd * (accessorialPassThroughPct / 100));
+        var accessorialRetainedUsd = r2(accessorialsUsd - accessorialCreditUsd);
+        var grossSettlementCreditUsd = r2(basePayCreditUsd + fscCreditUsd + accessorialCreditUsd);
+
+        var fuelGallons = clamp(raw.fuelGallons, 0, 2000, 368);
+        var pumpPricePerGal = r3(clamp(raw.pumpPricePerGal, 0, 15, 4.85));
+        var fuelDiscountPerGal = r3(Math.min(pumpPricePerGal, clamp(raw.fuelDiscountPerGal, 0, 3, 0.45)));
+        var netPricePerGal = Math.max(0, r3(pumpPricePerGal - fuelDiscountPerGal));
+        var fuelRebateSavingsUsd = r2(fuelGallons * fuelDiscountPerGal);
+        var netFuelCardUsd = r2(fuelGallons * netPricePerGal);
+        var fuelCardFeesUsd = r2(clamp(raw.fuelCardFeesUsd, 0, 500, 12));
+        var totalFuelDeductionUsd = r2(netFuelCardUsd + fuelCardFeesUsd);
+        var effectiveMpg = fuelGallons > 0 ? r2(totalMiles / fuelGallons) : 0;
+
+        var tractorLeaseUsd = r2(clamp(raw.tractorLeaseUsd, 0, 5000, 685));
+        var insuranceUsd = r2(clamp(raw.insuranceUsd, 0, 2000, 265));
+        var eldFeeUsd = r2(clamp(raw.eldFeeUsd, 0, 500, 45));
+        var platesIftaEscrowUsd = r2(clamp(raw.platesIftaEscrowUsd, 0, 1000, 140));
+        var maintReservePerMile = clamp(raw.maintReservePerMile, 0, 1, 0.12);
+        var maintReserveTotalUsd = r2(maintReservePerMile * totalMiles);
+        var cargoAdminUsd = r2(clamp(raw.cargoAdminUsd, 0, 2000, 35));
+
+        var fixedDeductionsUsd = r2(tractorLeaseUsd + insuranceUsd + eldFeeUsd + platesIftaEscrowUsd + cargoAdminUsd);
+        var variableDeductionsUsd = r2(totalFuelDeductionUsd + maintReserveTotalUsd);
+        var totalDeductionsUsd = r2(fixedDeductionsUsd + variableDeductionsUsd);
+        var netSettlementPayoutUsd = r2(grossSettlementCreditUsd - totalDeductionsUsd);
+        var annualizedNetUsd = r2(netSettlementPayoutUsd * 50);
+        var estTaxSetAsideUsd = netSettlementPayoutUsd > 0 ? r2(netSettlementPayoutUsd * 0.28) : 0;
+        var estAfterTaxCashUsd = r2(netSettlementPayoutUsd - estTaxSetAsideUsd);
+
+        var grossPerLoadedMi = loadedMiles > 0 ? r2(grossSettlementCreditUsd / loadedMiles) : 0;
+        var grossPerTotalMi = totalMiles > 0 ? r2(grossSettlementCreditUsd / totalMiles) : 0;
+        var netTakeHomePerTotalMi = totalMiles > 0 ? r2(netSettlementPayoutUsd / totalMiles) : 0;
+        var netTakeHomePerLoadedMi = loadedMiles > 0 ? r2(netSettlementPayoutUsd / loadedMiles) : 0;
+        var fuelToGrossPct = grossSettlementCreditUsd > 0 ? r2((totalFuelDeductionUsd / grossSettlementCreditUsd) * 100) : 0;
+        var deductionRatioPct = grossSettlementCreditUsd > 0 ? r2((totalDeductionsUsd / grossSettlementCreditUsd) * 100) : 0;
+        var takeHomePct = grossSettlementCreditUsd > 0 ? r2((netSettlementPayoutUsd / grossSettlementCreditUsd) * 100) : 0;
+
+        var auditFlags = [];
+        var criticalFlagCount = 0;
+        if (netSettlementPayoutUsd < 0) {
+          criticalFlagCount++;
+          auditFlags.push({ severity: "high", tag: "NEGATIVE SETTLEMENT", title: "Deficit Settlement Balance (-$" + Math.abs(netSettlementPayoutUsd).toFixed(2) + ")", detail: "Weekly deductions ($" + totalDeductionsUsd.toFixed(2) + ") exceed gross credits ($" + grossSettlementCreditUsd.toFixed(2) + ")." });
+        }
+        if (deductionRatioPct > 65) {
+          criticalFlagCount++;
+          auditFlags.push({ severity: deductionRatioPct > 80 ? "high" : "warn", tag: "DEDUCTIONS > 65%", title: "High Deduction-to-Gross Ratio (" + deductionRatioPct.toFixed(1) + "%)", detail: "Deductions consume " + deductionRatioPct.toFixed(1) + "% of gross settlement credits (above 65% stability ceiling)." });
+        }
+        if (billedFscUsd > 0 && fscPassThroughPct < 100) {
+          criticalFlagCount++;
+          auditFlags.push({ severity: "high", tag: "49 CFR 376.12(d)/(g)", title: "Incomplete Fuel Surcharge Pass-Through (" + fscPassThroughPct.toFixed(0) + "% Paid, $" + fscRetainedUsd.toFixed(2) + " Withheld)", detail: "Carrier retained $" + fscRetainedUsd.toFixed(2) + "/wk of billed FSC. Confirm written lease terms under 49 CFR 376.12(d) and rated freight bills under 376.12(g)." });
+        }
+        if (accessorialsUsd > 0 && accessorialPassThroughPct < 100) {
+          auditFlags.push({ severity: "warn", tag: "49 CFR 376.12(d)", title: "Partial Accessorial Pass-Through ($" + accessorialRetainedUsd.toFixed(2) + " Retained)", detail: "Only " + accessorialPassThroughPct.toFixed(0) + "% of billed detention, layover, or stop pay was credited." });
+        }
+        if (maintReserveTotalUsd > 0 || platesIftaEscrowUsd > 0) {
+          auditFlags.push({ severity: "info", tag: "49 CFR 376.12(k)", title: "Escrow Accounting, Interest & 45-Day Refund ($" + r2(maintReserveTotalUsd + platesIftaEscrowUsd).toFixed(2) + "/wk)", detail: "Requires itemized escrow ledger statements, quarterly 91-day T-bill interest, and final refund within 45 days of termination." });
+        }
+        if (payModel === "percentage") {
+          auditFlags.push({ severity: "info", tag: "49 CFR 376.12(g)", title: "Right to Inspect Rated Freight Bills", detail: "Percentage settlements (" + linehaulSplitPct.toFixed(1) + "% of $" + grossLinehaulUsd.toFixed(2) + ") entitle the contractor to copies of rated freight bills or shipper confirmations." });
+        }
+        if (fixedDeductionsUsd > 0) {
+          auditFlags.push({ severity: "info", tag: "49 CFR 376.12(h)/(j)", title: "Chargeback & Third-Party Insurance Verification ($" + fixedDeductionsUsd.toFixed(2) + "/wk)", detail: "All recurring deductions must appear in the written lease with third-party vendor invoices and insurance certificates provided on request." });
+        }
+        if (fuelToGrossPct > 35 || (fuelGallons > 0 && fuelDiscountPerGal < 0.25)) {
+          auditFlags.push({ severity: "warn", tag: "FUEL EFFICIENCY", title: "Elevated Fuel-to-Gross (" + fuelToGrossPct.toFixed(1) + "%) or Low Rebate ($" + fuelDiscountPerGal.toFixed(2) + "/gal)", detail: "Net fuel charges equal " + fuelToGrossPct.toFixed(1) + "% of gross credit at " + effectiveMpg.toFixed(2) + " MPG." });
+        }
+        if (deadheadPct > 15 || (payModel === "mileage" && emptyMiles > 0 && emptyMileRate === 0)) {
+          auditFlags.push({ severity: "warn", tag: "DEADHEAD DRAG", title: "High Deadhead Percentage (" + deadheadPct.toFixed(1) + "%, " + emptyMiles.toLocaleString() + " Empty Miles)", detail: "Empty miles dilute gross credit from $" + grossPerLoadedMi.toFixed(2) + "/loaded mi to $" + grossPerTotalMi.toFixed(2) + "/total mi." });
+        }
+        if (criticalFlagCount === 0 && deductionRatioPct <= 65 && fscPassThroughPct === 100) {
+          auditFlags.unshift({ severity: "good", tag: "CLEAN STRUCTURE", title: "Balanced Settlement Structure & 100% FSC Pass-Through", detail: "Deductions (" + deductionRatioPct.toFixed(1) + "%) remain under 65%, 100% of FSC passes through, and pre-tax take-home reaches $" + netTakeHomePerTotalMi.toFixed(2) + "/total mile." });
+        }
+
+        var healthBand = "Healthy Take-Home";
+        var healthClass = "good";
+        if (netSettlementPayoutUsd < 0) { healthBand = "Negative / Deficit Settlement"; healthClass = "loss"; }
+        else if (deductionRatioPct > 65 || netTakeHomePerTotalMi < 0.85) { healthBand = "Margin Squeeze / Audit Warning"; healthClass = "warn"; }
+
+        var ledger = [];
+        if (payModel === "percentage") {
+          ledger.push({ cat: "Credit", name: "Linehaul Credit (" + linehaulSplitPct + "% of " + fmtMoney(grossLinehaulUsd) + ")", amt: basePayCreditUsd, cls: "" });
+        } else {
+          ledger.push({ cat: "Credit", name: "Loaded Mileage Pay (" + loadedMiles.toLocaleString() + " mi @ $" + loadedMileRate.toFixed(2) + "/mi)", amt: loadedMilePayUsd, cls: "" });
+          ledger.push({ cat: "Credit", name: "Empty / Deadhead Pay (" + emptyMiles.toLocaleString() + " mi @ $" + emptyMileRate.toFixed(2) + "/mi)", amt: emptyMilePayUsd, cls: "" });
+        }
+        ledger.push({ cat: "Credit", name: "Fuel Surcharge Pass-Through (" + fscPassThroughPct + "% of " + fmtMoney(billedFscUsd) + ")", amt: fscCreditUsd, cls: "" });
+        ledger.push({ cat: "Credit", name: "Accessorials (" + accessorialPassThroughPct + "%)", amt: accessorialCreditUsd, cls: "" });
+        ledger.push({ cat: "Subtotal", name: "GROSS SETTLEMENT CREDIT", amt: grossSettlementCreditUsd, cls: "subtotal" });
+        ledger.push({ cat: "Variable Deduction", name: "Net Fuel Card (" + fuelGallons + " gal @ $" + netPricePerGal.toFixed(3) + "/gal net)", amt: -netFuelCardUsd, cls: "" });
+        if (fuelCardFeesUsd > 0) ledger.push({ cat: "Variable Deduction", name: "Fuel Card / Cash Advance Fees", amt: -fuelCardFeesUsd, cls: "" });
+        ledger.push({ cat: "Variable Deduction", name: "Maintenance Reserve Escrow ($" + maintReservePerMile.toFixed(2) + "/mi x " + totalMiles.toLocaleString() + " mi)", amt: -maintReserveTotalUsd, cls: "" });
+        ledger.push({ cat: "Fixed Deduction", name: "Tractor Lease / Equipment Payment", amt: -tractorLeaseUsd, cls: "" });
+        ledger.push({ cat: "Fixed Deduction", name: "Insurance (Phys Damage / Bobtail / Occ-Acc)", amt: -insuranceUsd, cls: "" });
+        ledger.push({ cat: "Fixed Deduction", name: "ELD / Satellite / Telematics Fee", amt: -eldFeeUsd, cls: "" });
+        ledger.push({ cat: "Fixed Deduction", name: "Plates / Permits / IFTA / HVUT Escrow", amt: -platesIftaEscrowUsd, cls: "" });
+        ledger.push({ cat: "Fixed Deduction", name: "Cargo Insurance / Admin / Misc Chargebacks", amt: -cargoAdminUsd, cls: "" });
+        ledger.push({ cat: "Subtotal", name: "TOTAL DEDUCTIONS (" + deductionRatioPct.toFixed(1) + "% of Gross)", amt: -totalDeductionsUsd, cls: "subtotal" });
+        ledger.push({ cat: "Net Payout", name: "NET WEEKLY SETTLEMENT PAYOUT (Pre-Tax 1099)", amt: netSettlementPayoutUsd, cls: netSettlementPayoutUsd >= 0 ? "net" : "loss" });
+        ledger.push({ cat: "Tax Memo", name: "Memo: Estimated 28% 1099-NEC Tax Set-Aside", amt: -estTaxSetAsideUsd, cls: "memo" });
+        ledger.push({ cat: "Tax Memo", name: "Memo: Estimated After-Tax Cash Retained", amt: estAfterTaxCashUsd, cls: "memo" });
+
+        return {
+          inputs: { payModel: payModel, weeklyLoads: weeklyLoads, loadedMiles: loadedMiles, emptyMiles: emptyMiles, grossLinehaulUsd: grossLinehaulUsd, linehaulSplitPct: linehaulSplitPct, loadedMileRate: loadedMileRate, emptyMileRate: emptyMileRate, billedFscUsd: billedFscUsd, fscPassThroughPct: fscPassThroughPct, accessorialsUsd: accessorialsUsd, accessorialPassThroughPct: accessorialPassThroughPct, fuelGallons: fuelGallons, pumpPricePerGal: pumpPricePerGal, fuelDiscountPerGal: fuelDiscountPerGal, fuelCardFeesUsd: fuelCardFeesUsd, tractorLeaseUsd: tractorLeaseUsd, insuranceUsd: insuranceUsd, eldFeeUsd: eldFeeUsd, platesIftaEscrowUsd: platesIftaEscrowUsd, maintReservePerMile: maintReservePerMile, cargoAdminUsd: cargoAdminUsd },
+          totalMiles: totalMiles, deadheadPct: deadheadPct, basePayCreditUsd: basePayCreditUsd, fscCreditUsd: fscCreditUsd, fscRetainedUsd: fscRetainedUsd, accessorialCreditUsd: accessorialCreditUsd, grossSettlementCreditUsd: grossSettlementCreditUsd, netPricePerGal: netPricePerGal, fuelRebateSavingsUsd: fuelRebateSavingsUsd, totalFuelDeductionUsd: totalFuelDeductionUsd, effectiveMpg: effectiveMpg, maintReserveTotalUsd: maintReserveTotalUsd, fixedDeductionsUsd: fixedDeductionsUsd, totalDeductionsUsd: totalDeductionsUsd, netSettlementPayoutUsd: netSettlementPayoutUsd, annualizedNetUsd: annualizedNetUsd, estTaxSetAsideUsd: estTaxSetAsideUsd, estAfterTaxCashUsd: estAfterTaxCashUsd, grossPerLoadedMi: grossPerLoadedMi, grossPerTotalMi: grossPerTotalMi, netTakeHomePerTotalMi: netTakeHomePerTotalMi, netTakeHomePerLoadedMi: netTakeHomePerLoadedMi, fuelToGrossPct: fuelToGrossPct, deductionRatioPct: deductionRatioPct, takeHomePct: takeHomePct, healthBand: healthBand, healthClass: healthClass, criticalFlagCount: criticalFlagCount, auditFlags: auditFlags, ledger: ledger, emptyMilePayUsd: emptyMilePayUsd
+        };
+      }
+
+      var lastModel = null;
+
+      function readForm() {
+        var o = {};
+        FIELD_IDS.forEach(function (id) {
+          o[id] = id === "payModel" ? el(id).value : Number(el(id).value);
+        });
+        return o;
+      }
+
+      function syncVisibility() {
+        var isMil = el("payModel").value === "mileage";
+        document.querySelectorAll(".pct-only").forEach(function (n) { n.hidden = isMil; });
+        document.querySelectorAll(".mil-only").forEach(function (n) { n.hidden = !isMil; });
+      }
+
+      function render() {
+        syncVisibility();
+        var m = audit(readForm());
+        lastModel = m;
+
+        var netCard = el("kpiNetCard");
+        netCard.className = "kpi hero-kpi " + m.healthClass;
+        el("kpiNet").textContent = fmtMoney(m.netSettlementPayoutUsd);
+        el("kpiNetSub").textContent = m.healthBand + " | " + m.takeHomePct.toFixed(1) + "% of gross | " + fmtMoney(m.annualizedNetUsd, 0) + "/yr (50 wks)";
+
+        el("kpiGross").textContent = fmtMoney(m.grossSettlementCreditUsd);
+        el("kpiGrossSub").textContent = fmtMoney(m.grossPerTotalMi) + "/tot mi | " + m.totalMiles.toLocaleString() + " mi (" + m.deadheadPct.toFixed(1) + "% DH)";
+
+        el("kpiNetMi").textContent = fmtMoney(m.netTakeHomePerTotalMi) + "/mi";
+        el("kpiNetMiSub").textContent = fmtMoney(m.netTakeHomePerLoadedMi) + "/loaded mi after deductions";
+
+        var dedCard = el("kpiDedCard");
+        dedCard.className = "kpi " + (m.deductionRatioPct > 80 ? "loss" : (m.deductionRatioPct > 65 ? "warn" : "good"));
+        el("kpiDedPct").textContent = m.deductionRatioPct.toFixed(1) + "%";
+        el("kpiDedSub").textContent = fmtMoney(m.totalDeductionsUsd) + " total deductions";
+
+        el("kpiFuelPct").textContent = m.fuelToGrossPct.toFixed(1) + "%";
+        el("kpiFuelSub").textContent = m.effectiveMpg.toFixed(2) + " MPG | Rebate saved " + fmtMoney(m.fuelRebateSavingsUsd);
+
+        var targetNet = clamp(el("targetNetUsd").value, 0, 50000, 2500);
+        var reqGross = r2(m.totalDeductionsUsd + targetNet);
+        var reqBase = Math.max(0, r2(reqGross - m.fscCreditUsd - m.accessorialCreditUsd));
+        if (m.inputs.payModel === "percentage") {
+          var reqLh = m.inputs.linehaulSplitPct > 0 ? r2((reqBase * 100) / m.inputs.linehaulSplitPct) : 0;
+          var reqRpm = m.inputs.loadedMiles > 0 ? r2(reqLh / m.inputs.loadedMiles) : 0;
+          el("breakEvenNote").textContent = "To net " + fmtMoney(targetNet, 0) + "/wk: need " + fmtMoney(reqLh) + " gross linehaul (" + fmtMoney(reqRpm) + "/loaded mi at " + m.inputs.linehaulSplitPct + "% split).";
+        } else {
+          var remLoaded = Math.max(0, r2(reqBase - m.emptyMilePayUsd));
+          var reqRate = m.inputs.loadedMiles > 0 ? (remLoaded / m.inputs.loadedMiles) : 0;
+          el("breakEvenNote").textContent = "To net " + fmtMoney(targetNet, 0) + "/wk: need $" + reqRate.toFixed(3) + "/loaded mi (holding " + m.inputs.loadedMiles + " loaded mi and $" + m.inputs.emptyMileRate.toFixed(2) + " empty rate constant).";
+        }
+
+        var flagBox = el("flagList");
+        flagBox.textContent = "";
+        m.auditFlags.forEach(function (f) {
+          var row = document.createElement("div");
+          row.className = "flag " + f.severity;
+          var body = document.createElement("div");
+          body.className = "flag-body";
+          var st = document.createElement("strong");
+          st.textContent = f.title;
+          body.appendChild(st);
+          body.appendChild(document.createTextNode(f.detail));
+          var tag = document.createElement("span");
+          tag.className = "flag-tag";
+          tag.textContent = f.tag;
+          row.appendChild(body);
+          row.appendChild(tag);
+          flagBox.appendChild(row);
+        });
+
+        var tbody = el("ledgerBody");
+        tbody.textContent = "";
+        m.ledger.forEach(function (it) {
+          var tr = document.createElement("tr");
+          if (it.cls) tr.className = it.cls;
+          var cells = [
+            it.name,
+            fmtMoney(it.amt),
+            m.grossSettlementCreditUsd > 0 ? ((it.amt / m.grossSettlementCreditUsd) * 100).toFixed(1) + "%" : "0.0%",
+            m.inputs.loadedMiles > 0 ? fmtMoney(it.amt / m.inputs.loadedMiles) : "$0.00",
+            m.totalMiles > 0 ? fmtMoney(it.amt / m.totalMiles) : "$0.00",
+            fmtMoney(it.amt * 50, 0)
+          ];
+          cells.forEach(function (c, i) {
+            var td = document.createElement("td");
+            if (i > 0) td.className = "num";
+            td.textContent = c;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      function applyPreset(name) {
+        var p = PRESETS[name];
+        if (!p) return;
+        FIELD_IDS.forEach(function (id) { el(id).value = p[id]; });
+        document.querySelectorAll("#presetBar .pill").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-preset") === name);
+        });
+        render();
+      }
+
+      function copyStr(txt, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { el("copyStatus").textContent = msg; });
+        } else {
+          el("copyStatus").textContent = msg;
+        }
+      }
+
+      FIELD_IDS.forEach(function (id) {
+        el(id).addEventListener("input", render);
+        el(id).addEventListener("change", render);
+      });
+      el("targetNetUsd").addEventListener("input", render);
+
+      document.querySelectorAll("#presetBar .pill").forEach(function (b) {
+        b.addEventListener("click", function () { applyPreset(b.getAttribute("data-preset")); });
+      });
+      document.querySelectorAll(".chip").forEach(function (b) {
+        b.addEventListener("click", function () { el("pumpPricePerGal").value = b.getAttribute("data-pump"); render(); });
+      });
+
+      el("btnCopyCsv").addEventListener("click", function () {
+        if (!lastModel) return;
+        var lines = ["Category,Line Item,Weekly USD,% of Gross,USD/Loaded Mi,USD/Total Mi,Annualized (50 Wks) USD"];
+        lastModel.ledger.forEach(function (it) {
+          lines.push([
+            '"' + it.cat + '"',
+            '"' + it.name.replace(/"/g, '""') + '"',
+            it.amt.toFixed(2),
+            (lastModel.grossSettlementCreditUsd > 0 ? ((it.amt / lastModel.grossSettlementCreditUsd) * 100).toFixed(2) : "0.00") + "%",
+            (lastModel.inputs.loadedMiles > 0 ? (it.amt / lastModel.inputs.loadedMiles).toFixed(4) : "0.0000"),
+            (lastModel.totalMiles > 0 ? (it.amt / lastModel.totalMiles).toFixed(4) : "0.0000"),
+            (it.amt * 50).toFixed(2)
+          ].join(","));
+        });
+        copyStr(lines.join("\n") + "\n", "Copied Excel-ready CSV breakdown to clipboard.");
+      });
+
+      el("btnCopyReport").addEventListener("click", function () {
+        if (!lastModel) return;
+        var txt = [
+          "STRONG TOWER CONSULTING, LLC - OWNER-OPERATOR SETTLEMENT AUDIT",
+          "Gross Credit: " + fmtMoney(lastModel.grossSettlementCreditUsd) + " | Deductions: " + fmtMoney(lastModel.totalDeductionsUsd) + " (" + lastModel.deductionRatioPct.toFixed(1) + "%)",
+          "Net 1099 Payout: " + fmtMoney(lastModel.netSettlementPayoutUsd) + " (" + fmtMoney(lastModel.netTakeHomePerTotalMi) + "/total mi) [" + lastModel.healthBand + "]",
+          "Flags: " + lastModel.auditFlags.map(function (f) { return "[" + f.tag + "] " + f.title; }).join(" | "),
+          "Canonical Tool: https://strongtoweronline.com/calculators/owner-operator-settlement-and-deduction-auditor"
+        ].join("\n");
+        copyStr(txt, "Copied audit summary report to clipboard.");
+      });
+
+      el("btnCopyJson").addEventListener("click", function () {
+        if (!lastModel) return;
+        copyStr(JSON.stringify(lastModel, null, 2) + "\n", "Copied JSON audit output to clipboard.");
+      });
+
+      applyPreset("otr_pct_clean");
+    })();
+  </script>
+</body>
+</html>

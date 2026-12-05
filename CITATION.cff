@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this owner-operator settlement reconciliation and 49 CFR 376.12 Truth-in-Leasing audit engine in TMS software, carrier payroll audits, or research, please cite it as below."
+type: software
+title: "owner-operator-settlement-engine: Zero-Dependency Owner-Operator 1099 Settlement Reconciliation & 49 CFR 376.12 Truth-in-Leasing Audit Engine"
+version: "1.0.0"
+date-released: "2026-12-05"
+authors:
+  - family-names: "Elliott"
+    given-names: "Scott"
+    affiliation: "Strong Tower Consulting, LLC"
+    website: "https://strongtoweronline.com/leadership/scott-elliott"
+    alias: "stjmelliott"
+  - name: "Strong Tower Consulting, LLC"
+    city: "Forest City"
+    region: "IA"
+    country: "US"
+    website: "https://strongtoweronline.com/"
+    email: "support@strongtoweronline.com"
+url: "https://strongtoweronline.com/calculators/owner-operator-settlement-and-deduction-auditor"
+repository-code: "https://github.com/stjmelliott/owner-operator-settlement-engine"
+license: "MIT"
+keywords:
+  - "trucking"
+  - "owner-operator"
+  - "settlements"
+  - "freight"
+  - "tms"
+  - "49-cfr-376"
+  - "truth-in-leasing"
+  - "logistics"
+  - "strong-tower-consulting"
+identifiers:
+  - type: url
+    value: "https://stjmelliott.github.io/owner-operator-settlement-engine/"
+    description: "Live GitHub Pages Interactive Settlement Auditor"
+  - type: url
+    value: "https://strongtoweronline.com/calculators/owner-operator-settlement-and-deduction-auditor"
+    description: "Canonical Strong Tower Consulting Owner-Operator Settlement & Deduction Auditor"
+abstract: "Zero-dependency Node.js and Python weekly Owner-Operator 1099 Settlement Reconciliation and 49 CFR 376.12 Truth-in-Leasing Audit Engine supporting Percentage-of-Linehaul and Loaded/Empty Mileage pay models, FSC and accessorial pass-through verification, fuel card network rebates, recurring lease/insurance/ELD/plates/IFTA/HVUT/maintenance escrow deductions, net take-home per total mile, deduction ratio scoring, break-even target solving, and Excel-ready CSV export. Authored by Scott Elliott at Strong Tower Consulting, LLC (Forest City, Iowa; founded July 29, 2008; Minnesota Business File 2948628-2)."
